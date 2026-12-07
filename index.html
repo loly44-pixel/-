@@ -109,7 +109,7 @@ p{line-height:2;color:#e5d5ba}
  <section class="panel" id="intro">
    <div class="ornament">✦ ✦ ✦</div>
    <div class="hero">⚖️</div>
-   <div class="tag">القضية رقم 501</div>
+   <div class="tag">القضية رقم 511</div>
    <h1>محكمة الهيلا العليا</h1>
    <h2>قضية المشكك الغامدي 😂</h2>
    <p>
@@ -120,12 +120,12 @@ p{line-height:2;color:#e5d5ba}
     وقد تقرر فتح جلسة عاجلة للنظر في القضية.
    </p>
    <div style="background:#ffffff0c;border-radius:15px;padding:12px;margin:18px 0">
-    <p style="margin:0">👨🏻‍⚖️ القاضي: التاريخ والحُجّة</p>
+    <p style="margin:0">القاضيه: الملكه ليان العتيبي </p>
     <p style="margin:0">👤 المتهم: المشكك الغامدي</p>
     <p style="margin:0">🏆 القضية: من أصحاب الهيلا؟</p>
    </div>
    <button class="btn primary" onclick="startGame()">دخول قاعة المحكمة 🔥</button>
-   <p class="small">تنبيه: هذه محاكمة طقطقة ومزح، وليست محكمة حقيقية 😂</p>
+   <p class="small">تنبيه: هذه محاكمة طقطقة ومزح، وليست محكمة حقيقية </p>
  </section>
 
  <section class="panel hidden" id="game">
@@ -185,17 +185,12 @@ const questions = [
   comment:"القاضي يحيّي هذا التفكير السليم ☕"
  },
  {
-  q:"إذا قال لك عتباني: الهيلا للعتبان، وش ترد؟",
+  q:"إذا قال لك عتيبي: الهيلا للعتبان، وش ترد؟",
   a:["ونعم بالعتبان!","خلني أبحث عن محامي","أطلب إعادة الجلسة"],
   correct:0,
   comment:"يا سلام! هذا الرد اللي يرضي هيئة المحكمة 😂"
  },
- {
-  q:"هل يجوز نختلف في المزح وننسى الاحترام؟",
-  a:["لا، الاحترام أولاً","يمكن إذا فزت بالنقاش","أسأل القاضي"],
-  correct:0,
-  comment:"نقطة للقيم والأخلاق ❤️"
- },
+
  {
   q:"سؤال صعب: وش أقوى دليل في النقاش؟",
   a:["المعلومة الموثوقة والتاريخ","الصوت العالي","الإصرار بدون دليل"],
@@ -203,7 +198,7 @@ const questions = [
   comment:"القاضي يعتمد الإجابة الأولى بكل فخر 📜"
  },
  {
-  q:"السؤال الأخير يا متهم: هل أنت مستعد تعترف أن الهيلا مرتبطة بفخر العتبان؟",
+  q:"السؤال الأخير يا متهم: هل أنت مستعد تعترف أن الهيلا مرتبطة بالعتبان؟",
   a:["ونعم بالعتبان والهيلا 👑","أطلب مهلة للتفكير","القاضي يسمح لي أطلع؟"],
   correct:0,
   comment:"رفعت الجلسة! انتهت المحاكمة بنجاح 😂"
@@ -313,11 +308,11 @@ function finish(){
  document.getElementById("finalScore").textContent=score;
  let message="";
  if(score>=60){
-  message="ما شاء الله! المتهم الغامدي اجتاز الجلسة بامتياز، واعترف بروح رياضية بفخر العتبان! 😂";
+  message="ما شاء الله! المتهم الغامدي اجتاز الجلسة بامتياز، واعترف بروح رياضية بفخر العتبان! ";
  }else if(score>=30){
-  message="المتهم بدأ يقتنع، لكن المحكمة توصي بمزيد من البحث والاطلاع! 🤣";
+  message="المتهم بدأ يقتنع، لكن المحكمة توصي بمزيد من البحث والاطلاع! ";
  }else{
-  message="المتهم يحتاج جلسة ثانية وثالثة... يبدو أن القضية أكبر منه! 😂";
+  message="المتهم يحتاج جلسة ثانية وثالثة... يبدو أن القضية أكبر منه! ";
  }
  document.getElementById("verdict").textContent=message;
  document.getElementById("progress").style.width="100%";
@@ -333,7 +328,7 @@ function shareResult(){
   navigator.share({title:"محكمة الهيلا العليا",text:text}).catch(()=>{});
  }else if(navigator.clipboard){
   navigator.clipboard.writeText(text).then(()=>{
-   alert("تم نسخ الحكم! أرسله له 😂");
+   alert("تم نسخ الحكم! أرسله له ");
   }).catch(()=>alert(text));
  }else{
   alert(text);
