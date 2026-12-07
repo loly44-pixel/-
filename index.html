@@ -712,6 +712,8 @@ function finish(){
   message=
   "مبرووووك! المتهم الغامدي أجاب عن جميع الأسئلة بشكل صحيح! قررت القاضية الملكة ليان العتيبي منحه وسام «ضيف شرف محكمة الهيلا»، ومكافئته بكوب شاهي من أبو وحيد… ونعم بالضيف اللي عرف يجاوب";
 
+  celebration();
+
  }else{
 
   message=
@@ -724,8 +726,6 @@ function finish(){
 
  document.getElementById("progress").style.width="100%";
 
- celebration();
-
  beep(700);
 
 }
@@ -733,6 +733,7 @@ function finish(){
 function celebration(){
 
  const box=document.getElementById("confetti");
+ box.innerHTML="";
 
  const symbols=["🎉","✨","🏆","👑","⚖️","❤️"];
 
