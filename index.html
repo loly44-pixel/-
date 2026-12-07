@@ -238,6 +238,44 @@ p{line-height:2;color:#e5d5ba}
  }
 }
 
+.comedy-verdict{
+ margin:18px 0;
+ padding:15px;
+ border:1px dashed #d8ad62;
+ border-radius:15px;
+ background:#d8ad6212;
+}
+
+.press-scene{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ font-size:38px;
+ margin:14px 0;
+}
+
+.mic{
+ display:inline-block;
+ animation:micDrop 1.1s ease-in-out infinite;
+}
+
+.coffee{
+ display:inline-block;
+ animation:coffeeWobble 1s ease-in-out infinite;
+}
+
+@keyframes micDrop{
+ 0%,100%{transform:rotate(-8deg) translateY(0)}
+ 50%{transform:rotate(12deg) translateY(-8px)}
+}
+
+@keyframes coffeeWobble{
+ 0%,100%{transform:rotate(0)}
+ 25%{transform:rotate(-12deg)}
+ 75%{transform:rotate(12deg)}
+}
+
 @media(max-width:450px){
  .panel{padding:23px 16px}
  .question{font-size:18px}
@@ -271,7 +309,7 @@ p{line-height:2;color:#e5d5ba}
 
  <h1>محكمة الهيلا العليا</h1>
 
- <h2>قضية المشكك الغامدي 😂</h2>
+ <h2>قضية المشكك الغامدي </h2>
 
  <p>
  وصل إلى المحكمة بلاغ خطير جداً!
@@ -285,7 +323,7 @@ p{line-height:2;color:#e5d5ba}
 
   <p style="margin:0">👑 القاضية: الملكة ليان العتيبي</p>
 
-  <p style="margin:0">👤 المتهم: المشكك الغامدي</p>
+  <p style="margin:0">👤 المتهم: المشكك فيصل الغامدي</p>
 
   <p style="margin:0">🏆 القضية: من أصحاب الهيلا؟</p>
 
@@ -296,7 +334,7 @@ p{line-height:2;color:#e5d5ba}
  </button>
 
  <p class="small">
- تنبيه: هذه محاكمة طقطقة ومزح، وليست محكمة حقيقية 😂
+ تنبيه: هذه محاكمة طقطقة ومزح، وليست محكمة حقيقية 
  </p>
 
 </section>
@@ -348,6 +386,19 @@ p{line-height:2;color:#e5d5ba}
 
  <p id="verdict"></p>
 
+ <div id="comedyScene" class="comedy-verdict hidden">
+  <h2 style="color:var(--gold)">📢 بيان عاجل من محكمة الهيلا!</h2>
+  <p style="margin:5px 0">
+   تقرر تعيين المتهم الغامدي متحدثًا رسميًا للمحكمة،
+   ومهمته يرفع المايك ويقول بصوت واضح:
+   «الهيلا لعتييييييبه!»…
+   وبعدها يعزم المحكمة كلها على شاهي أبو وحيد 
+  </p>
+  <p style="color:var(--gold);font-weight:900;margin-bottom:0">
+   ويُمنع عليه إنهاء المؤتمر قبل ما يوزّع الشاهي على هيئة المحكمة! 
+  </p>
+ </div>
+
  <div class="score">
   <span id="finalScore">0</span> / 70
  </div>
@@ -368,7 +419,7 @@ p{line-height:2;color:#e5d5ba}
   <h2>الهيلا للعتبان ❤️</h2>
 
   <p class="small">
-   مع خالص التحية من هيئة المحكمة 😂
+   مع خالص التحية من هيئة المحكمة 
   </p>
 
   <p style="color:var(--gold);font-weight:900">
@@ -388,7 +439,7 @@ p{line-height:2;color:#e5d5ba}
 </section>
 
 <div class="footer">
- صُنعت بكل فخر وحب وطقطقة ❤️
+ صُنعت بكل فخر وطقطقة 
  <br>
  محكمة الهيلا العليا
 </div>
@@ -407,7 +458,7 @@ const questions = [
   "وش السؤال اللي بعده؟"
  ],
  correct:0,
- comment:"إجابة ممتازة! بدأ المتهم يستوعب القضية 😂"
+ comment:"إجابة ممتازة! بدأ المتهم يستوعب القضية "
 },
 
 {
@@ -418,7 +469,7 @@ const questions = [
   "أطلب مساعدة الجمهور"
  ],
  correct:0,
- comment:"ممتاز! بدأت الأدلة تتضح 😂"
+ comment:"ممتاز! بدأت الأدلة تتضح "
 },
 
 {
@@ -440,7 +491,7 @@ const questions = [
   "أطلب إعادة الجلسة"
  ],
  correct:0,
- comment:"يا سلام! هذا الرد اللي يرضي هيئة المحكمة 😂"
+ comment:"يا سلام! هذا الرد اللي يرضي هيئة المحكمة "
 },
 
 {
@@ -451,7 +502,7 @@ const questions = [
   "أغيّر الموضوع"
  ],
  correct:0,
- comment:"شهادة تُسجّل لك في محضر الجلسة 😂"
+ comment:"شهادة تُسجّل لك في محضر الجلسة "
 },
 
 {
@@ -472,8 +523,8 @@ const questions = [
   "العتبان",
   "جميع ما سبق"
  ],
- correct:1,
- comment:"أُغلقت القضية! القاضية ليان تنتظر النتيجة النهائية 😂👑"
+ correct:2,
+ comment:"أُغلقت القضية! القاضية ليان تنتظر النتيجة النهائية "
 }
 
 ];
@@ -619,7 +670,7 @@ function choose(index,btn){
  const feedback=document.getElementById("feedback");
 
  feedback.textContent=
- (index===q.correct?"✅ إجابة صحيحة! ":"😅 المحكمة تسجل ملاحظة! ")
+ (index===q.correct?"✅ إجابة صحيحة! ":" المحكمة تسجل ملاحظة! ")
  +q.comment;
 
  feedback.classList.remove("hidden");
@@ -660,16 +711,17 @@ function finish(){
  if(score===70){
 
   message=
-  "مبرووووك! المتهم الغامدي أجاب عن جميع الأسئلة بشكل صحيح واجتاز المحاكمة! القاضية الملكة ليان العتيبي تصدر شهادة اجتياز رسمية 😂👑";
+  "مبرووووك! المتهم الغامدي أجاب عن جميع الأسئلة بشكل صحيح! قررت القاضية الملكة ليان العتيبي منحه وسام «ضيف شرف محكمة الهيلا»… ونعم بالضيف اللي عرف يجاوب ";
 
  }else{
 
   message=
-  "لم يجتز المتهم الغامدي المحاكمة! 😭 أخطأ في سؤال واحد على الأقل، ولذلك ترفض القاضية الملكة ليان العتيبي منحه شهادة الاجتياز. عليه مراجعة معلوماته والعودة لجلسة إعادة المحاكمة! ⚖️😂";
+  "يا ساتر! المتهم ما جاب الدرجة الكاملة!  قررت القاضية الملكة ليان العتيبي تكليفه بمهمة عاجلة: يرفع المايك ويقول «الهيلا لعتييييييبه!» بصوت واضح، وبعدها يعزم المحكمة كلها على شاهي أبو وحيد ";
 
  }
 
  document.getElementById("verdict").textContent=message;
+ document.getElementById("comedyScene").classList.toggle("hidden",score===70);
 
  document.getElementById("progress").style.width="100%";
 
@@ -727,7 +779,7 @@ function shareResult(){
  }else if(navigator.clipboard){
 
   navigator.clipboard.writeText(text).then(()=>{
-   alert("تم نسخ الحكم! أرسله له 😂");
+   alert("تم نسخ الحكم! أرسله له ");
   }).catch(()=>alert(text));
 
  }else{
@@ -750,3 +802,4 @@ function restart(){
 
 </body>
 </html>
+
